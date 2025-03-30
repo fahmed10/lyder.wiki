@@ -6,6 +6,53 @@ Lyder works with both JavaScript and TypeScript. Choose the language you want to
 
 ## Using JavaScript
 
+Create a new Vite JavaScript project:
+```
+npm create vite@latest -- --template vanilla
+```
+
+Lyder uses babel for preprocessing, so you will need to install the following packages:
+```
+npm i @babel/core @rollup/plugin-babel --save-dev
+```
+
+Then install Lyder itself:
+```
+npm i lyder
+```
+
+Now create a `vite.config.js` file and paste the following code into it:
+```js
+import { defineConfig } from 'vite';
+import babel from '@rollup/plugin-babel';
+
+export default defineConfig({
+    plugins: [
+        babel({
+            babelrc: false,
+            configFile: false,
+            ignore: ["node_modules"],
+            babelHelpers: "bundled",
+            plugins: [
+                "@babel/plugin-transform-react-jsx",
+                ["lyder/preprocessor", { babelJsx: true }]
+            ]
+        }),
+    ],
+})
+```
+
+Finally, rename your `main.js` file under the `src` directory to `main.jsx`, and update your `index.html` file accordingly:
+```diff
+  <body>
+    <div id="app"></div>
+-     <script type="module" src="/src/main.js"></script>
++     <script type="module" src="/src/main"></script>
+  </body>
+```
+
+Now you're ready to get started with Lyder! Run `npm run dev` to start the development server and check out the [[example programs|Example Programs]] to learn more.
+
 ## Using TypeScript
 
 Create a new Vite TypeScript project:
@@ -18,7 +65,7 @@ Lyder uses babel for preprocessing, so you will need to install the following pa
 npm i @babel/core @rollup/plugin-babel @babel/preset-typescript --save-dev
 ```
 
-Next, install Lyder itself:
+Then install Lyder itself:
 ```
 npm i lyder
 ```
@@ -59,4 +106,4 @@ Finally, rename your `main.ts` file under the `src` directory to `main.tsx`, and
   </body>
 ```
 
-Now you're ready to get started with Lyder! Check out the [example programs]() to learn more.
+Now you're ready to get started with Lyder! Run `npm run dev` to start the development server and check out the [[example programs|Example Programs]] to learn more.
