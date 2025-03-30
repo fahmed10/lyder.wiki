@@ -13,7 +13,7 @@ npm create vite@latest -- --template vanilla
 
 Lyder uses babel for preprocessing, so you will need to install the following packages:
 ```
-npm i @babel/core @rollup/plugin-babel --save-dev
+npm i @babel/core @rollup/plugin-babel @babel/plugin-transform-react-jsx --save-dev
 ```
 
 Then install Lyder itself:
