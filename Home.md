@@ -1,1 +1,1 @@
-Welcome to the lyder wiki!
+Welcome to the Lyder wiki!
