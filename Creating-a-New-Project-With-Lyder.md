@@ -21,7 +21,7 @@ Then install Lyder itself:
 npm i lyder
 ```
 
-Now create a `vite.config.js` file and paste the following code into it:
+Now create a `vite.config.js` file in your project root and paste the following code into it:
 ```js
 import { defineConfig } from 'vite';
 import babel from '@rollup/plugin-babel';
@@ -70,7 +70,7 @@ Then install Lyder itself:
 npm i lyder
 ```
 
-Now create a `vite.config.js` file and paste the following code into it:
+Now create a `vite.config.js` file in your project root and paste the following code into it:
 ```js
 import { defineConfig } from 'vite';
 import babel from '@rollup/plugin-babel';
